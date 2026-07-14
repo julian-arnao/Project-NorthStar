@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>North Star</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div id="world">
+
+    <canvas id="stars"></canvas>
+
+    <img id="moon" src="assets/svg/moon.svg" alt="Moon">
+
+    <audio id="bgMusic" loop>
+
+        <source
+            src="assets/audio/background.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+    <div id="ocean"></div>
+
+    <div class="overlay"></div>
+
+    <!-- INTRO -->
+    <div id="introText">
+
+        <p id="story"></p>
+
+    </div>
+
+    <!-- PORTADA -->
+    <div class="container">
+
+        <h1 id="title">
+            "MI AKIRA"
+        </h1>
+
+        <p id="subtitle">
+            Un viaje que comenzó el 1 de julio
+        </p>
+
+        <button id="startButton">
+            ⚓ Zarpar
+        </button>
+
+    </div>
+
+    <!-- ==========================
+            CAPÍTULO I
+    =========================== -->
+
+    <div id="chapter">
+
+        <h2 id="chapterTitle">CAPÍTULO I</h2>
+
+        <h1 id="chapterName">La Casualidad</h1>
+
+        <img
+            id="sceneImage"
+            src="assets/images/chapter1/scene1.jpg"
+            alt="Escena 1">
+
+        <p id="chapterText"></p>
+
+        <div id="continueSection">
+
+            <div id="anchor">⚓</div>
+
+            <button id="continueButton">
+                Continuar el viaje
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+            CAPÍTULO II
+    =========================== -->
+
+    <div id="chapter2" class="chapter">
+
+        <h2 class="chapterTitle">
+            CAPÍTULO II
+        </h2>
+
+        <h1 class="chapterName">
+            Una Promesa de Película
+        </h1>
+
+        <img
+            class="chapterImage"
+            id="scene2"
+            src="assets/images/chapter2/scene2.jpg"
+            alt="Escena 2">
+
+        <p
+            class="chapterText"
+            id="chapter2Text">
+        </p>
+
+        <div id="continueSection2">
+
+    <div id="anchor2">⚓</div>
+
+    <button id="continueButton2">
+        Continuar el viaje
+    </button>
+
+    </div>
+
+    </div>
+
+    <!-- ==========================
+        CAPÍTULO III
+========================== -->
+
+<div id="chapter3" class="chapter">
+
+    <h2 class="chapterTitle">
+        CAPÍTULO III
+    </h2>
+
+    <h1 class="chapterName">
+        Cada conversación era un nuevo destino
+    </h1>
+
+    <img
+        class="chapterImage"
+        id="scene3"
+        src="assets/images/chapter3/scene3.jpg"
+        alt="Escena 3">
+
+    <p
+        class="chapterText"
+        id="chapter3Text">
+    </p>
+
+    <!-- <div id="shootingStar"></div> -->
+
+    <div id="continueSection3">
+
+        <div id="anchor3">⚓</div>
+
+        <button id="continueButton3">
+            Continuar el viaje
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+        CAPÍTULO IV
+========================== -->
+
+<div id="chapter4" class="chapter">
+
+    <h2 class="chapterTitle">
+        CAPÍTULO IV
+    </h2>
+
+    <h1 class="chapterName">
+        Más que palabras, conexión
+    </h1>
+
+    <img
+        class="chapterImage"
+        id="scene4"
+        src="assets/images/chapter4/scene4.jpg"
+        alt="Escena 4">
+
+    <p
+        class="chapterText"
+        id="chapter4Text">
+    </p>
+
+    <div id="continueSection4">
+
+        <div id="anchor4">⚓</div>
+
+        <button id="continueButton4">
+            Continuar el viaje
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+        CAPÍTULO V
+========================== -->
+
+<div id="chapter5" class="chapter">
+
+    <h2 class="chapterTitle">
+        CAPÍTULO V
+    </h2>
+
+    <h1 class="chapterName">
+        Siempre hubo una North Star
+    </h1>
+
+    <img
+        class="chapterImage"
+        id="scene5"
+        src="assets/images/chapter5/scene5.jpg"
+        alt="Escena 5">
+
+    <p
+        class="chapterText"
+        id="chapter5Text">
+    </p>
+
+    <div id="finalSection">
+
+        <div id="anchor5">⭐</div>
+
+        <button id="letterButton">
+    ⚓      Antes de despedirme...
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+        CARTA FINAL
+========================== -->
+
+<div id="letter">
+
+    <h1 id="letterTitle">
+
+         Hay algo más que quiero decirte...
+
+    </h1>
+
+    <div id="letterContent">
+
+    </div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script src="js/stars.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/themeManager.js"></script>
+<script src="js/storyEngine.js"></script>
+<script src="js/sceneManager.js"></script>
+<script src="js/chapters/chapter1.js"></script>
+<script src="js/chapters/chapter2.js"></script>
+<script src="js/chapters/chapter3.js"></script>
+<script src="js/chapters/chapter4.js"></script>
+<script src="js/chapters/chapter5.js"></script>
+<script src="js/finalLetter.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+
+console.log("🚀 North Star iniciado correctamente.");
+
+</script>
+
+</body>
+
+</html>

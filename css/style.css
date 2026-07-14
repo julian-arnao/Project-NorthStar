@@ -1,0 +1,911 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#070707;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    font-family:'Manrope',sans-serif;
+
+    min-height:100vh;
+
+}
+
+#stars{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:0;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.15),
+    rgba(0,0,0,.75)
+    );
+
+}
+
+.container{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    text-align:center;
+
+    z-index:2;
+
+    opacity:0;
+
+    transition:opacity 2s ease;
+
+}
+
+#title{
+
+    color:#EAEAEA;
+
+    font-size:80px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    letter-spacing:8px;
+
+}
+
+#subtitle{
+
+    margin-top:15px;
+
+    color:#C2C2C2;
+
+    font-size:20px;
+
+}
+
+button{
+
+    margin-top:60px;
+
+    padding:18px 45px;
+
+    border:1px solid silver;
+
+    background:transparent;
+
+    color:white;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#5B1020;
+
+    transform:scale(1.05);
+
+}
+
+.fadeIn{
+
+    animation:fade 2s forwards;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translate(-50%,-45%);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translate(-50%,-50%);
+
+}
+
+}
+
+#introText{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+
+    opacity:1;
+    transition:opacity 2s ease;
+}
+
+#story{
+
+    color:#F8F8F8;
+
+    font-size:38px;
+
+    width:70%;
+
+    text-align:center;
+
+    font-family:'Cormorant Garamond',serif;
+
+    line-height:65px;
+
+    white-space:pre-line;
+
+}
+
+.hidden{
+    opacity: 0;
+    transition: opacity 2s ease;
+    pointer-events: none;
+}
+
+/* ==========================
+        OCEAN
+========================== */
+
+#ocean{
+
+    position:fixed;
+
+    bottom:0;
+
+    width:200%;
+
+    height:11vh;
+
+    left:-50%;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(12,35,70,.65),
+        rgba(5,10,20,.95)
+    );
+
+    border-top:2px solid rgba(255,255,255,.08);
+
+    animation:oceanMove 12s ease-in-out infinite;
+
+    z-index:1;
+
+    transition:2s;
+
+}
+
+#ocean::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        to bottom,
+
+        rgba(255,255,255,.04),
+
+        transparent 40%
+
+    );
+
+}
+
+@keyframes oceanMove{
+
+    0%{
+
+        transform:translateX(0) translateY(0px);
+
+    }
+
+    25%{
+
+        transform:translateX(-15px) translateY(-3px);
+
+    }
+
+    50%{
+
+        transform:translateX(0px) translateY(2px);
+
+    }
+
+    75%{
+
+        transform:translateX(15px) translateY(-2px);
+
+    }
+
+    100%{
+
+        transform:translateX(0px) translateY(0px);
+
+    }
+
+}
+
+#moon{
+
+    position:absolute;
+
+    top:60px;
+
+    right:100px;
+
+    width:180px;
+
+    opacity:.20;
+
+    z-index:1;
+
+    transition:2s;
+
+    filter:drop-shadow(0 0 30px rgba(255,255,255,.18));
+
+}
+
+#world{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:100vh;
+
+    overflow:visible;
+
+}
+
+/* ==========================
+        CHAPTER
+========================== */
+
+#chapter{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    opacity:0;
+
+    padding-top:120px;
+
+    padding-bottom:120px;
+
+    z-index:30;
+
+}
+
+#chapterTitle{
+
+    font-size:18px;
+    letter-spacing:10px;
+    margin-bottom:20px;
+
+}
+
+#chapterName{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(58px,8vw,82px);
+
+    margin-bottom:40px;
+
+}
+
+.chapterText{
+
+    width:min(90vw,820px);
+
+    margin:55px auto 80px auto;
+
+    text-align:center;
+
+    font-size:clamp(22px,2vw,31px);
+
+    line-height:2.2;
+
+    white-space:pre-line;
+
+}
+
+#sceneImage{
+
+    width:min(90vw,700px);
+
+    height:auto;
+
+    border-radius:18px;
+
+    margin:45px 0;
+
+    opacity:0;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+
+}
+
+#continueSection{
+
+    margin-top:120px;
+
+    margin-bottom:120px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:20px;
+
+    opacity:0;
+
+    transition:1.5s;
+
+    position:relative;
+
+    z-index:100;
+
+}
+
+#anchor{
+
+    font-size:42px;
+
+    color:#d6c28b;
+
+    animation:floatAnchor 2.5s ease-in-out infinite;
+
+}
+
+@keyframes floatAnchor{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+#continueButton{
+
+    background:none;
+
+    border:none;
+
+    color:#d7d7d7;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    font-family:'Cormorant Garamond',serif;
+
+    transition:.4s;
+
+     position:relative;
+
+    z-index:101;
+
+}
+
+#continueButton:hover{
+
+    color:white;
+
+    letter-spacing:2px;
+
+}
+
+.chapter{
+
+    display:none;
+
+    width:100%;
+
+    min-height:100vh;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    padding-top:120px;
+
+    padding-bottom:120px;
+
+}
+
+.chapterTitle{
+
+    font-size:18px;
+
+    letter-spacing:10px;
+
+    color:silver;
+
+}
+
+.chapterName{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:58px;
+
+    margin:25px 0;
+
+}
+
+.chapterImage{
+
+    width:min(90vw,720px);
+
+    max-height:420px;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin:45px auto;
+
+    margin-top: 60px;
+
+    border-radius:18px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+
+    opacity:0;
+
+}
+
+.chapterImage:hover{
+
+    transform:scale(1.01);
+
+    transition:.8s;
+
+}
+
+.chapterText{
+
+    width:min(90vw,820px);
+
+    margin-top:55px;
+
+    text-align:center;
+
+    font-size:clamp(22px,2vw,31px);
+
+    line-height:2.2;
+
+    white-space: pre-line;
+
+}
+
+/*=============================
+        THEMES
+=============================*/
+
+body{
+
+    transition:
+    background 2s,
+    color 2s;
+
+}
+
+body.theme-chapter1{
+
+    background:#070707;
+
+}
+
+body.theme-chapter2{
+
+    background:linear-gradient(
+        to bottom,
+        #090909,
+        #170d18,
+        #2d1720
+    );
+
+}
+
+body.theme-chapter3{
+
+    background:linear-gradient(
+        to bottom,
+        #1c1229,
+        #42214e,
+        #6c436b
+    );
+
+}
+
+body.theme-chapter4{
+
+    background:linear-gradient(
+        to bottom,
+        #18243c,
+        #304c71,
+        #587a9f
+    );
+
+}
+
+body.theme-chapter5{
+
+    background:linear-gradient(
+        to bottom,
+        #020611,
+        #071733,
+        #103764
+    );
+
+}
+
+/*=========================
+        MOON THEMES
+=========================*/
+
+body.theme-chapter1 #moon{
+
+    opacity:.20;
+
+    filter:drop-shadow(0 0 30px rgba(255,255,255,.18));
+
+}
+
+body.theme-chapter2 #moon{
+
+    opacity:.35;
+
+    filter:
+    drop-shadow(0 0 45px rgba(255,170,80,.55));
+
+}
+
+body.theme-chapter3 #moon{
+
+    opacity:.40;
+
+    filter:
+    drop-shadow(0 0 55px rgba(255,180,220,.60));
+
+}
+
+body.theme-chapter4 #moon{
+
+    opacity:.15;
+
+    filter:
+    drop-shadow(0 0 25px rgba(130,180,255,.30));
+
+}
+
+body.theme-chapter5 #moon{
+
+    opacity:.55;
+
+    filter:
+    drop-shadow(0 0 70px rgba(255,255,255,.75));
+
+}
+
+/*=========================
+        OCEAN THEMES
+=========================*/
+
+body.theme-chapter1 #ocean{
+
+    background:linear-gradient(
+        to bottom,
+        rgba(12,35,70,.65),
+        rgba(5,10,20,.95)
+    );
+
+}
+
+body.theme-chapter2 #ocean{
+
+    background:linear-gradient(
+        to bottom,
+        rgba(50,20,50,.55),
+        rgba(20,10,30,.95)
+    );
+
+}
+
+body.theme-chapter3 #ocean{
+
+    background:linear-gradient(
+        to bottom,
+        rgba(90,50,100,.55),
+        rgba(45,25,70,.95)
+    );
+
+}
+
+body.theme-chapter4 #ocean{
+
+    background:linear-gradient(
+        to bottom,
+        rgba(35,60,90,.55),
+        rgba(15,25,45,.95)
+    );
+
+}
+
+body.theme-chapter5 #ocean{
+
+    background:linear-gradient(
+        to bottom,
+        rgba(20,70,140,.55),
+        rgba(5,20,50,.95)
+    );
+
+}
+
+/*=========================
+      STORY ENGINE
+=========================*/
+
+.storyLine{
+
+    opacity:0;
+
+    font-size:30px;
+
+    line-height:55px;
+
+    margin:55px auto;
+
+    width:75%;
+
+    color:white;
+
+}
+
+#continueSection2{
+
+    display:none;
+
+    margin:120px auto;
+
+    text-align:center;
+
+}
+
+#anchor2{
+
+    font-size:50px;
+
+    color:#66c7ff;
+
+    margin-bottom:20px;
+
+    animation:anchorFloat 2s ease-in-out infinite;
+
+}
+
+@keyframes anchorFloat{
+
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0);}
+
+}
+
+.storyLine{
+
+    margin:26px 0;
+
+    font-size:clamp(22px,2vw,30px);
+
+    line-height:1.8;
+
+}
+
+#shootingStar{
+
+    position:fixed;
+
+    width:180px;
+
+    height:2px;
+
+    background:linear-gradient(to right,
+    white,
+    rgba(255,255,255,0));
+
+    top:120px;
+
+    left:-250px;
+
+    opacity:0;
+
+    transform:rotate(-20deg);
+
+    z-index:999;
+
+}
+
+.theme-chapter4{
+
+    --bg-top:#07182d;
+
+    --bg-bottom:#12344d;
+
+    --ocean-top:rgba(14,39,70,.85);
+
+    --ocean-bottom:rgba(8,20,42,.95);
+
+}
+
+.theme-chapter5{
+
+    --bg-top:#020913;
+
+    --bg-bottom:#081b38;
+
+    --ocean-top:rgba(5,20,45,.85);
+
+    --ocean-bottom:rgba(2,10,25,.95);
+
+}
+
+/*=========================
+      CARTA FINAL
+==========================*/
+
+#letter{
+
+    display:none;
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:120px 0;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+#letterTitle{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:70px;
+
+    margin-bottom:60px;
+
+}
+
+#letterContent{
+
+    width:min(90vw,900px);
+
+    margin:auto;
+
+    font-size:30px;
+
+    line-height:2;
+
+    white-space:pre-line;
+
+}
+
+#letter{
+
+    animation:fadeLetter 2s ease;
+
+}
+
+@keyframes fadeLetter{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+#letterTitle{
+
+animation:fadeTitle 2s ease;
+
+}
+
+@keyframes fadeTitle{
+
+0%{
+
+opacity:0;
+
+transform:translateY(-25px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
