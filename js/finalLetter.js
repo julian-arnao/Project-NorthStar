@@ -1,14 +1,41 @@
 function showFinalLetter(){
 
-    document.getElementById("chapter5").style.display="none";
+    const chapter5 = document.getElementById("chapter5");
+    const letter = document.getElementById("letter");
+    const content = document.getElementById("letterContent");
 
-    const letter=document.getElementById("letter");
+    // Vaciar contenido anterior
+    content.innerHTML = "";
 
-    letter.style.display="block";
+    // Ocultar capítulo 5 con transición
+    gsap.to(chapter5,{
+        opacity:0,
+        duration:0.8,
+        onComplete:()=>{
 
-    const content=document.getElementById("letterContent");
+            chapter5.style.display="none";
 
-    content.innerHTML="";
+            window.scrollTo({
+                top:0,
+                behavior:"instant"
+            });
+
+            letter.style.display="block";
+
+            gsap.fromTo(letter,
+            {
+                opacity:0,
+                y:40
+            },
+            {
+                opacity:1,
+                y:0,
+                duration:1
+            });
+
+        }
+
+    });
 
     const paragraphs=[
 
@@ -16,10 +43,12 @@ function showFinalLetter(){
 gracias.
 
 Porque significa que decidiste recorrer conmigo cada uno de estos recuerdos.`,
+
 `Mientras escribía cada capítulo...
 me di cuenta de que no estaba construyendo una página.
 Estaba recordando una de las etapas más bonitas que he tenido la oportunidad de vivir.
 Y entendí que nunca te conté cómo se veía toda esta historia desde mis ojos.`,
+
 `Nunca fue solamente tu gusto por el anime.
 Ni la forma tan bonita en la que saludabas a las personas.
 Ni lo observadora que eres.
@@ -74,21 +103,21 @@ Julián.
 
     ];
 
-    let delay=0;
+    let delay = 0;
 
     paragraphs.forEach(paragraph=>{
 
         setTimeout(()=>{
 
-            const p=document.createElement("p");
+            const p = document.createElement("p");
 
-            p.className="storyLine";
+            p.className = "storyLine";
 
-            p.style.marginBottom="60px";
+            p.style.marginBottom = "60px";
 
-            p.style.opacity="0";
+            p.style.opacity = "0";
 
-            p.innerText=paragraph;
+            p.innerText = paragraph;
 
             content.appendChild(p);
 
@@ -99,28 +128,22 @@ Julián.
 
         },delay);
 
-        delay+=2500;
+        delay += 2500;
 
     });
 
     setTimeout(()=>{
 
-    const music = document.getElementById("bgMusic");
+        const music = document.getElementById("bgMusic");
 
-    gsap.to(music,{
+        gsap.to(music,{
+            volume:0,
+            duration:8,
+            onComplete:()=>{
+                music.pause();
+            }
+        });
 
-        volume:0,
-
-        duration:8,
-
-        onComplete:()=>{
-
-            music.pause();
-
-        }
-
-    });
-
-}, delay + 1000);
+    },delay + 1000);
 
 }

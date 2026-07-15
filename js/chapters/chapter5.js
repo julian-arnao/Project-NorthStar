@@ -5,31 +5,50 @@ function startChapterFive(){
     const chapter4 = document.getElementById("chapter4");
     const chapter5 = document.getElementById("chapter5");
 
-    chapter4.style.display="none";
-    chapter5.style.display="flex";
+    const image = document.getElementById("scene5");
+const leftText = document.getElementById("leftText5");
+const rightText = document.getElementById("rightText5");
+const button = document.getElementById("finalSection");
 
-    gsap.from(chapter5,{
-        opacity:0,
-        y:40,
-        duration:1.5
+    // Ocultar capítulo anterior
+    chapter4.style.display = "none";
+
+    // Mostrar capítulo 5
+    chapter5.style.display = "block";
+
+    // Empezar desde arriba
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
     });
 
-    gsap.set("#scene5",{
-
-        scale:.95,
+    // Estado inicial
+    gsap.set(chapter5,{
         opacity:0
-
     });
 
-    gsap.to("#scene5",{
-
-        opacity:1,
-        scale:1,
-        duration:2
-
+    gsap.set(image,{
+        opacity:0,
+        x:40
     });
 
-    document.getElementById("chapter5Text").innerHTML=`
+    gsap.set(leftText,{
+    opacity:0,
+    x:-40
+});
+
+gsap.set(rightText,{
+    opacity:0,
+    x:40
+});
+
+    gsap.set(button,{
+        opacity:0,
+        y:20
+    });
+
+    // Texto
+    leftText.innerHTML=`
 
 Julio iba mejorando...
 
@@ -39,37 +58,66 @@ sería el inicio
 de una historia tan especial.
 
 Entre conversaciones,
-tiktoks compartidos,
-películas, noches
-y madrugadas conversando...
 
-descubrí
+TikToks compartidos,
+
+películas,
+
+noches y madrugadas conversando...
+
+`;
+
+rightText.innerHTML=`
+
+Descubrí
+
 que algunas personas
-llegan sin hacer ruido,
+
+llegan sin hacer ruido...
+
 pero terminan
 iluminando nuestro camino.
 
-Gracias
+Gracias...
+
 por recorrer este viaje.
 
 ⭐
 
 `;
 
-    setTimeout(()=>{
+    // Animaciones
+    gsap.to(chapter5,{
+        opacity:1,
+        duration:0.8
+    });
 
-        const end=document.getElementById("finalSection");
+    gsap.to(image,{
+        opacity:1,
+        x:0,
+        duration:1,
+        delay:0.2
+    });
 
-        end.style.display="block";
+    gsap.to(leftText,{
+    opacity:1,
+    x:0,
+    duration:1,
+    delay:0.4
+});
 
-        gsap.from(end,{
+gsap.to(rightText,{
+    opacity:1,
+    x:0,
+    duration:1,
+    delay:0.6
+});
 
-            opacity:0,
-            y:20,
-            duration:1
-
-        });
-
-    },1800);
+    gsap.to(button,{
+        opacity:1,
+        y:0,
+        duration:0.8,
+        delay:1
+    });
 
 }

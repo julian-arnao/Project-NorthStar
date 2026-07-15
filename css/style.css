@@ -304,27 +304,18 @@ transform:translate(-50%,-50%);
 
 #chapter{
 
-    width:100%;
+    display:none;
 
+    width:100%;
     min-height:100vh;
 
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    text-align:center;
+    padding:60px;
 
     color:white;
 
     opacity:0;
 
-    padding-top:120px;
-
-    padding-bottom:120px;
-
-    z-index:30;
+    position:relative;
 
 }
 
@@ -340,49 +331,35 @@ transform:translate(-50%,-50%);
 
     font-family:'Cormorant Garamond',serif;
 
-    font-size:clamp(58px,8vw,82px);
+    font-size:clamp(42px,5vw,62px);
 
-    margin-bottom:40px;
+    margin:15px 0 25px 0;
 
 }
 
 .chapterText{
 
-    width:min(90vw,820px);
+    width:100%;
 
-    margin:55px auto 80px auto;
+    max-width:520px;
 
-    text-align:center;
+    margin:0;
 
-    font-size:clamp(22px,2vw,31px);
+    text-align:left;
 
-    line-height:2.2;
+    font-size:22px;
+
+    line-height:1.8;
 
     white-space:pre-line;
 
 }
 
-#sceneImage{
-
-    width:min(90vw,700px);
-
-    height:auto;
-
-    border-radius:18px;
-
-    margin:45px 0;
-
-    opacity:0;
-
-    box-shadow:0 20px 50px rgba(0,0,0,.45);
-
-}
-
 #continueSection{
 
-    margin-top:120px;
+    margin-top:20px;
 
-    margin-bottom:120px;
+    margin-bottom:10px;
 
     display:flex;
 
@@ -390,15 +367,9 @@ transform:translate(-50%,-50%);
 
     align-items:center;
 
-    gap:20px;
+    gap:10px;
 
     opacity:0;
-
-    transition:1.5s;
-
-    position:relative;
-
-    z-index:100;
 
 }
 
@@ -466,17 +437,13 @@ transform:translate(-50%,-50%);
 
     min-height:100vh;
 
-    flex-direction:column;
-
-    align-items:center;
-
-    text-align:center;
+    padding:60px;
 
     color:white;
 
-    padding-top:120px;
+    opacity:0;
 
-    padding-bottom:120px;
+    position:relative;
 
 }
 
@@ -494,25 +461,25 @@ transform:translate(-50%,-50%);
 
     font-family:'Cormorant Garamond',serif;
 
-    font-size:58px;
+    font-size:clamp(40px,4vw,58px);
 
-    margin:25px 0;
+    margin:10px 0 20px;
 
 }
 
 .chapterImage{
 
-    width:min(90vw,720px);
+    width:100%;
 
-    max-height:420px;
+    max-width:470px;
+
+    max-height:330px;
 
     object-fit:cover;
 
     display:block;
 
-    margin:45px auto;
-
-    margin-top: 60px;
+    margin:auto;
 
     border-radius:18px;
 
@@ -527,22 +494,6 @@ transform:translate(-50%,-50%);
     transform:scale(1.01);
 
     transition:.8s;
-
-}
-
-.chapterText{
-
-    width:min(90vw,820px);
-
-    margin-top:55px;
-
-    text-align:center;
-
-    font-size:clamp(22px,2vw,31px);
-
-    line-height:2.2;
-
-    white-space: pre-line;
 
 }
 
@@ -732,7 +683,7 @@ body.theme-chapter5 #ocean{
 
 #continueSection2{
 
-    display:none;
+    opacity:0;
 
     margin:120px auto;
 
@@ -909,3 +860,174 @@ transform:translateY(0);
 }
 
 }
+
+/*=================================
+        LAYOUTS
+=================================*/
+
+.chapterLayout{
+
+    width:min(1200px,92vw);
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+    margin:60px auto;
+
+}
+
+#chapter2 .chapterLayout{
+
+    grid-template-columns:1fr 1fr;
+
+}
+
+#chapter2 .chapterText{
+
+    order:1;
+
+}
+
+#chapter2 .chapterImage{
+
+    order:2;
+
+}
+
+#sceneImage{
+
+    width:100%;
+
+    max-width:470px;
+
+    margin:auto;
+
+    border-radius:18px;
+
+}
+
+#chapterText{
+
+    width:100%;
+
+    max-width:520px;
+
+    font-size:23px;
+
+    line-height:1.8;
+
+    text-align:left;
+
+    white-space:pre-line;
+
+}
+
+@media(max-width:900px){
+
+#chapterText{
+
+text-align:center;
+
+}
+
+}
+
+/*=================================
+        FINAL CHAPTER LAYOUT
+=================================*/
+
+.finalLayout{
+
+    width:min(1500px,95vw);
+
+    margin:60px auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 420px 1fr;
+
+    gap:55px;
+
+    align-items:center;
+
+}
+
+.finalText{
+
+    font-size:22px;
+
+    line-height:2;
+
+    text-align:justify;
+
+    white-space:pre-line;
+
+}
+
+.finalImage{
+
+    width:100%;
+
+    max-width:420px;
+
+    border-radius:18px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+
+    display:block;
+
+    margin:auto;
+
+}
+
+@media(max-width:1100px){
+
+.finalLayout{
+
+    grid-template-columns:1fr;
+
+}
+
+.finalText{
+
+    text-align:center;
+
+}
+
+}
+
+/*==================================
+        FINAL LETTER
+==================================*/
+
+#letter{
+
+    display:none;
+
+    min-height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:80px;
+
+}
+
+#letterContent{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+
+
+
+

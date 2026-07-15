@@ -62,9 +62,11 @@
 
     <div id="chapter">
 
-        <h2 id="chapterTitle">CAPÍTULO I</h2>
+    <h2 id="chapterTitle">CAPÍTULO I</h2>
 
-        <h1 id="chapterName">La Casualidad</h1>
+    <h1 id="chapterName">La Casualidad</h1>
+
+    <div class="chapterLayout">
 
         <img
             id="sceneImage"
@@ -73,31 +75,34 @@
 
         <p id="chapterText"></p>
 
-        <div id="continueSection">
-
-            <div id="anchor">⚓</div>
-
-            <button id="continueButton">
-                Continuar el viaje
-            </button>
-
-        </div>
-
     </div>
 
-    <!-- ==========================
-            CAPÍTULO II
-    =========================== -->
+    <div id="continueSection">
+        <div id="anchor">⚓</div>
 
-    <div id="chapter2" class="chapter">
+<button id="continueButton">
+    Continuar el viaje
+</button>
 
-        <h2 class="chapterTitle">
-            CAPÍTULO II
-        </h2>
+</div> <!-- cierre continueSection -->
 
-        <h1 class="chapterName">
-            Una Promesa de Película
-        </h1>
+</div> <!-- cierre chapter -->
+
+   <!-- ==========================
+        CAPÍTULO II
+========================== -->
+<div id="chapter2" class="chapter">
+
+    <h2 class="chapterTitle">CAPÍTULO II</h2>
+
+    <h1 class="chapterName">Una Promesa de Película</h1>
+
+    <div class="chapterLayout">
+
+        <p
+            class="chapterText"
+            id="chapter2Text">
+        </p>
 
         <img
             class="chapterImage"
@@ -105,22 +110,19 @@
             src="assets/images/chapter2/scene2.jpg"
             alt="Escena 2">
 
-        <p
-            class="chapterText"
-            id="chapter2Text">
-        </p>
+    </div>
 
-        <div id="continueSection2">
+    <div id="continueSection2">
 
-    <div id="anchor2">⚓</div>
+        <div id="anchor2">⚓</div>
 
-    <button id="continueButton2">
-        Continuar el viaje
-    </button>
+        <button id="continueButton2">
+            Continuar el viaje
+        </button>
 
     </div>
 
-    </div>
+</div>
 
     <!-- ==========================
         CAPÍTULO III
@@ -136,25 +138,37 @@
         Cada conversación era un nuevo destino
     </h1>
 
-    <img
-        class="chapterImage"
-        id="scene3"
-        src="assets/images/chapter3/scene3.jpg"
-        alt="Escena 3">
+    <div class="chapterLayout">
 
-    <p
-        class="chapterText"
-        id="chapter3Text">
-    </p>
+        <div>
 
-    <!-- <div id="shootingStar"></div> -->
+            <p
+                class="chapterText"
+                id="chapter3Text">
+            </p>
+
+        </div>
+
+        <div>
+
+            <img
+                class="chapterImage"
+                id="scene3"
+                src="assets/images/chapter3/scene3.jpg"
+                alt="Escena 3">
+
+        </div>
+
+    </div>
 
     <div id="continueSection3">
 
         <div id="anchor3">⚓</div>
 
         <button id="continueButton3">
+
             Continuar el viaje
+
         </button>
 
     </div>
@@ -172,19 +186,22 @@
     </h2>
 
     <h1 class="chapterName">
-        Más que palabras, conexión
-    </h1>
+    Más que palabras, conexión
+</h1>
 
-    <img
-        class="chapterImage"
-        id="scene4"
-        src="assets/images/chapter4/scene4.jpg"
-        alt="Escena 4">
+<div class="finalLayout">
 
-    <p
-        class="chapterText"
-        id="chapter4Text">
-    </p>
+<div class="finalText" id="leftText4"></div>
+
+<img
+class="finalImage"
+id="scene4"
+src="assets/images/chapter4/scene4.jpg"
+alt="Escena 4">
+
+<div class="finalText" id="rightText4"></div>
+
+</div>
 
     <div id="continueSection4">
 
@@ -209,26 +226,29 @@
     </h2>
 
     <h1 class="chapterName">
-        Siempre hubo una North Star
-    </h1>
+    Siempre hubo una North Star
+</h1>
+
+<div class="finalLayout">
+
+    <div class="finalText" id="leftText5"></div>
 
     <img
-        class="chapterImage"
+        class="finalImage"
         id="scene5"
         src="assets/images/chapter5/scene5.jpg"
         alt="Escena 5">
 
-    <p
-        class="chapterText"
-        id="chapter5Text">
-    </p>
+    <div class="finalText" id="rightText5"></div>
+
+</div>
 
     <div id="finalSection">
 
         <div id="anchor5">⭐</div>
 
         <button id="letterButton">
-    ⚓      Antes de despedirme...
+            ⚓ Antes de despedirme...
         </button>
 
     </div>
@@ -242,16 +262,12 @@
 <div id="letter">
 
     <h1 id="letterTitle">
-
-         Hay algo más que quiero decirte...
-
+        Hay algo más que quiero decirte...
     </h1>
 
     <div id="letterContent">
 
     </div>
-
-</div>
 
 </div>
 
